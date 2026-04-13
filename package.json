@@ -6,12 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "simulate": "node simulator/server.js",
+    "simulate:low": "node simulator/server.js --rate=2 --symbols=5",
+    "simulate:high": "node simulator/server.js --rate=500 --symbols=20 --burst",
+    "simulate:burst": "node simulator/server.js --rate=50 --symbols=10 --burst"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "lightweight-charts": "^5.1.0",
     "lucide-react": "^1.8.0",
     "next": "16.2.3",
     "react": "19.2.4",
@@ -31,6 +36,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "ws": "^8.20.0"
   }
 }

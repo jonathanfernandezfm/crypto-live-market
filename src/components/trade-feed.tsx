@@ -5,15 +5,18 @@ import { useTradeStore, type Trade } from "@/store/trades";
 
 type Props = { symbol: string };
 
+const EMPTY_TRADES: Trade[] = [];
+
 function formatTime(ms: number): string {
   const d = new Date(ms);
   return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
 function formatQty(n: number): string {
-  if (n >= 1) return n.toFixed(3);
-  if (n >= 0.001) return n.toFixed(5);
-  return n.toExponential(2);
+  if (n >= 1000) return n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  if (n >= 1)    return n.toFixed(3);
+  if (n >= 0.01) return n.toFixed(4);
+  return n.toFixed(8);
 }
 
 function TradeRow({ trade }: { trade: Trade }) {
@@ -33,7 +36,7 @@ function TradeRow({ trade }: { trade: Trade }) {
 }
 
 export function TradeFeed({ symbol }: Props) {
-  const trades   = useTradeStore((s) => s.trades[symbol] ?? []);
+  const trades   = useTradeStore((s) => s.trades[symbol] ?? EMPTY_TRADES);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Scroll to top whenever new trades arrive (newest is at top of list)

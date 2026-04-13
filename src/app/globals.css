@@ -2,6 +2,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Two identical keyframes — alternating between them forces a CSS restart
+   on each render without any extra JS state or effects. */
+@keyframes row-flash-a {
+  0%   { background-color: rgba(255, 255, 255, 0.04); }
+  100% { background-color: transparent; }
+}
+@keyframes row-flash-b {
+  0%   { background-color: rgba(255, 255, 255, 0.04); }
+  100% { background-color: transparent; }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

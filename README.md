@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crypto Live Market
 
-## Getting Started
+![Web application](https://img.shields.io/badge/Web_application-1f6feb?style=flat-square)
+![2026](https://img.shields.io/badge/2026-6e7781?style=flat-square)
 
-First, run the development server:
+A real-time crypto market dashboard built to practice WebSocket streaming and UI performance. It shows live prices, a price chart and a feed of individual trades for ten symbols.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What it does
+
+- Lists live prices for each symbol in a table that updates as messages arrive.
+- Opens a detail page per symbol with a price chart seeded with the last 24 hours of minute candles.
+- Shows a live feed of individual trades next to the chart.
+- Displays a message counter and a data age indicator that turns green, yellow or red as delay grows.
+- Lets you resize the side panel by dragging on desktop, and stacks the layout on small screens.
+- Includes a local WebSocket simulator with adjustable message rate, symbol count and bursts, for stress testing.
+
+## How it was built
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS 4, shadcn and Base UI components |
+| State | Zustand stores for tickers and trades |
+| Charts | Lightweight Charts |
+| Live data | CoinDesk WebSocket (prices), Binance public stream (trades), CryptoCompare (history) |
+| Connections | `reconnecting-websocket` |
+
+All data connections mount once in a `MarketProvider` at the root, so they stay open when you move between pages. Trade messages are batched in 150 ms windows before they reach the store, which keeps the UI responsive at high message rates.
+
+```
+src/app/          pages and ticker detail route
+src/components/   feed, chart, sidebar, indicators
+src/hooks/        WebSocket and history hooks
+src/lib/          message parsers and symbol list
+src/store/        Zustand market and trade stores
+simulator/        fake WebSocket market server
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_COINDESK_API_KEY`. Then open http://localhost:3000.
 
-## Learn More
+To run the simulator:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run simulate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Variants are available as `simulate:low`, `simulate:high` and `simulate:burst`.
